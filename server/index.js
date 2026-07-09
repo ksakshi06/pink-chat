@@ -27,11 +27,13 @@ const io = new Server(server, {
     methods: ['GET', 'POST']
   }
 });
+app.set('io',io);
 
 io.use(socketAuth);
 
 // Track online users: { userId: { username, socketId } }
 const onlineUsers = {};
+app.set('onlineUsers', onlineUsers);
 
 io.on('connection', (socket) => {
   console.log(`User connected: ${socket.username} (${socket.id})`);

@@ -43,6 +43,8 @@ router.post('/direct', async (req, res) => {
       members: { $all: [req.user.userId, targetUserId], $size: 2 }
     }).populate('members', 'username email');
 
+    let isNew = false;
+
     if (!room) {
       room = await Room.create({
         type: 'direct',
@@ -50,12 +52,23 @@ router.post('/direct', async (req, res) => {
         createdBy: req.user.userId
       });
       room = await room.populate('members', 'username email');
+      isNew = true;
+    }
+
+    // Notify the other member in real time if this room is brand new
+    if (isNew) {
+      const io = req.app.get('io');
+      const onlineUsers = req.app.get('onlineUsers');
+      if (onlineUsers?.[targetUserId]) {
+        io.to(onlineUsers[targetUserId].socketId).emit('new_room', room);
+      }
     }
 
     res.json(room);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Failed to create direct room' });
+  
   }
 });
 
@@ -77,10 +90,21 @@ router.post('/group', async (req, res) => {
     });
 
     const populatedRoom = await room.populate('members', 'username email');
+
+    // Notify all other members in real time
+    const io = req.app.get('io');
+    const onlineUsers = req.app.get('onlineUsers');
+    allMembers.forEach((memberId) => {
+      if (memberId !== req.user.userId && onlineUsers?.[memberId]) {
+        io.to(onlineUsers[memberId].socketId).emit('new_room', populatedRoom);
+      }
+    });
+
     res.status(201).json(populatedRoom);
   } catch (err) {
     console.error(err);
     res.status(500).json({ error: 'Failed to create group' });
+  
   }
 });
 

@@ -40,6 +40,13 @@ export default function ChatRoom({ user, token, onLogout }) {
       }
     });
 
+    socket.on('new_room', (room) => {
+  setRooms((prev) => {
+    const exists = prev.some((r) => r._id === room._id);
+    return exists ? prev : [room, ...prev];
+  });
+});
+
     socket.on('error_message', (msg) => console.error('Socket error:', msg));
 
     return () => {

@@ -256,3 +256,182 @@
 .logout-btn:hover {
   background: var(--pink-200);
 }
+
+/* ===== Room List Sidebar ===== */
+.room-list {
+  width: 260px;
+  background: var(--pink-800);
+  color: var(--pink-50);
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+}
+
+.room-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.2rem 1rem 0.8rem;
+}
+
+.room-list-header h3 {
+  font-size: 1rem;
+  letter-spacing: 0.5px;
+}
+
+.room-list-actions button {
+  background: var(--pink-700);
+  color: white;
+  padding: 0.3rem 0.6rem;
+  border-radius: 8px;
+  margin-left: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.room-list-actions button:hover {
+  background: var(--pink-600);
+}
+
+.room-list ul {
+  list-style: none;
+  overflow-y: auto;
+  padding: 0 0.5rem;
+}
+
+.room-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.7rem 0.8rem;
+  border-radius: 10px;
+  margin-bottom: 0.3rem;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.room-list li:hover {
+  background: var(--pink-700);
+}
+
+.room-list li.active {
+  background: var(--pink-500);
+}
+
+.room-name {
+  font-size: 0.9rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.no-rooms {
+  padding: 1rem 0.8rem;
+  font-size: 0.8rem;
+  color: var(--pink-200);
+}
+
+/* ===== No Room Selected ===== */
+.no-room-selected {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--pink-400);
+  font-size: 1.1rem;
+}
+
+.typing-indicator-bar {
+  padding: 0.3rem 1.5rem;
+  font-size: 0.8rem;
+  font-style: italic;
+  color: var(--pink-500);
+}
+
+/* ===== Modals ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(82, 3, 57, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  background: white;
+  padding: 2rem;
+  border-radius: 16px;
+  width: 90%;
+  max-width: 360px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal h3 {
+  color: var(--pink-700);
+  margin-bottom: 1rem;
+}
+
+.modal-input {
+  padding: 0.7rem 1rem;
+  border: 2px solid var(--pink-200);
+  border-radius: 10px;
+  margin-bottom: 1rem;
+  outline: none;
+}
+
+.modal-input:focus {
+  border-color: var(--pink-500);
+}
+
+.user-select-list {
+  list-style: none;
+  overflow-y: auto;
+  max-height: 240px;
+  margin-bottom: 1rem;
+}
+
+.user-select-list li {
+  padding: 0.7rem 0.9rem;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 0.3rem;
+  background: var(--pink-50);
+}
+
+.user-select-list li:hover {
+  background: var(--pink-100);
+}
+
+.user-select-list li.selected {
+  background: var(--pink-300);
+  color: white;
+  font-weight: 600;
+}
+
+.modal-primary {
+  background: var(--pink-500);
+  color: white;
+  padding: 0.7rem;
+  border-radius: 10px;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+}
+
+.modal-primary:disabled {
+  background: var(--pink-200);
+  cursor: not-allowed;
+}
+
+.modal-primary:hover:not(:disabled) {
+  background: var(--pink-600);
+}
+
+.modal-close {
+  background: transparent;
+  color: var(--pink-600);
+  padding: 0.5rem;
+  font-size: 0.9rem;
+}

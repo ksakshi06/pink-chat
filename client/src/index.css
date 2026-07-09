@@ -1,0 +1,51 @@
+:root {
+  --pink-50:  #fff0f5;
+  --pink-100: #ffd6e8;
+  --pink-200: #ffadd2;
+  --pink-300: #ff85c0;
+  --pink-400: #f759ab;
+  --pink-500: #eb2f96;
+  --pink-600: #c41d7f;
+  --pink-700: #9e1068;
+  --pink-800: #780650;
+  --pink-900: #520339;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--pink-50);
+  color: var(--pink-900);
+  height: 100vh;
+  overflow: hidden;
+}
+
+#root {
+  height: 100vh;
+}
+
+input, button {
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--pink-300);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}

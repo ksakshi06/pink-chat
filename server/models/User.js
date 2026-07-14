@@ -18,6 +18,15 @@ const userSchema = new mongoose.Schema({
   password: {
     type: String,
     required: true
+  },
+  bio: {
+    type: String,
+    default: '',
+    maxlength: 150
+  },
+  avatar: {
+    type: String, // will store a base64 data URL
+    default: ''
   }
 }, { timestamps: true });
 

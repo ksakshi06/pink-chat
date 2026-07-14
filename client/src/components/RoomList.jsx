@@ -1,4 +1,8 @@
-export default function RoomList({ rooms, activeRoom, onSelectRoom, currentUserId, onNewDM, onNewGroup }) {
+
+export default function RoomList({
+  rooms, activeRoom, onSelectRoom, currentUserId,
+  onNewDM, onNewGroup, user, onOpenProfile, onLogout
+}) {
   const getRoomName = (room) => {
     if (room.type === 'group') return room.name;
     const other = room.members.find((m) => m._id !== currentUserId);
@@ -14,7 +18,8 @@ export default function RoomList({ rooms, activeRoom, onSelectRoom, currentUserI
           <button onClick={onNewGroup} title="New Group">👥+</button>
         </div>
       </div>
-      <ul>
+
+      <ul className="room-list-items">
         {rooms.map((room) => (
           <li
             key={room._id}
@@ -27,6 +32,28 @@ export default function RoomList({ rooms, activeRoom, onSelectRoom, currentUserI
         ))}
         {rooms.length === 0 && <p className="no-rooms">No chats yet — start one!</p>}
       </ul>
+
+      {/* Bottom profile + logout bar */}
+      <div className="sidebar-footer" onClick={onOpenProfile}>
+        <div className="sidebar-avatar">
+          {user.avatar ? (
+            <img src={user.avatar} alt="avatar" />
+          ) : (
+            <span>{user.username[0].toUpperCase()}</span>
+          )}
+        </div>
+        <span className="sidebar-username">{user.username}</span>
+        <button
+          className="sidebar-logout-btn"
+          onClick={(e) => {
+            e.stopPropagation();
+            onLogout();
+          }}
+          title="Logout"
+        >
+          ⎋
+        </button>
+      </div>
     </div>
   );
 }

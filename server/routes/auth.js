@@ -68,5 +68,35 @@ router.post('/login', async (req, res) => {
     res.status(500).json({ error: 'Server error during login' });
   }
 });
+const authenticateToken = require('../middleware/auth');
 
+// GET current user's full profile
+router.get('/me', authenticateToken, async (req, res) => {
+  try {
+    const user = await User.findById(req.user.userId).select('-password');
+    if (!user) return res.status(404).json({ error: 'User not found' });
+    res.json(user);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to fetch profile' });
+  }
+});
+
+// UPDATE profile (bio + avatar)
+router.put('/me', authenticateToken, async (req, res) => {
+  try {
+    const { bio, avatar } = req.body;
+
+    const updated = await User.findByIdAndUpdate(
+      req.user.userId,
+      { ...(bio !== undefined && { bio }), ...(avatar !== undefined && { avatar }) },
+      { new: true, runValidators: true }
+    ).select('-password');
+
+    res.json(updated);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Failed to update profile' });
+  }
+});
 module.exports = router;

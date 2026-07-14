@@ -16,6 +16,9 @@ export default function ChatRoom({ user, token, onLogout }) {
   const [showNewDM, setShowNewDM] = useState(false);
   const [showNewGroup, setShowNewGroup] = useState(false);
   const activeRoomRef = useRef(null);
+  const [showProfile, setShowProfile] = useState(false);
+  const [currentUser, setCurrentUser] = useState(user);
+  const activeRoomRef =useRef(null);
 
   // Connect socket once
   useEffect(() => {
@@ -91,6 +94,9 @@ export default function ChatRoom({ user, token, onLogout }) {
     });
     selectRoom(room);
   };
+  const handleProfileUpdated = (updatedUser) => {
+  setCurrentUser(updatedUser);
+};
 
   const sendMessage = (text) => {
     if (!activeRoom) return;
@@ -151,6 +157,14 @@ export default function ChatRoom({ user, token, onLogout }) {
       {showNewGroup && (
         <NewGroupModal token={token} onClose={() => setShowNewGroup(false)} onCreated={handleRoomCreated} />
       )}
+      {showProfile && (
+      <ProfileModal
+    token={token}
+    user={currentUser}
+    onClose={() => setShowProfile(false)}
+    onUpdated={handleProfileUpdated}
+  />
+)}
     </div>
   );
 }

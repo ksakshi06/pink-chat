@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import AuthScreen from './components/AuthScreen';
 import ChatRoom from './components/ChatRoom';
+import ProfileModal from './ProfileModal';
 import './App.css';
 
 function App() {
